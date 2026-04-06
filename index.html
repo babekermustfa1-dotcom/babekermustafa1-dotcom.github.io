@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>نتائج الطلاب</title>
+</head>
+<body style="text-align:center; font-family:Arial;">
+
+  <h1>استعلام نتائج الطلاب</h1>
+
+  <input type="text" id="seatNumber" placeholder="ادخل رقم الجلوس">
+  <br><br>
+  <button onclick="getResult()">عرض النتيجة</button>
+
+  <h2 id="result"></h2>
+
+  <script>
+    function getResult() {
+      let number = document.getElementById("seatNumber").value;
+
+      let results = {
+        "101": "الاسم: محمد - النتيجة: ناجح",
+        "102": "الاسم: أحمد - النتيجة: ممتاز",
+        "103": "الاسم: علي - النتيجة: جيد"
+      };
+
+      if (results[number]) {
+        document.getElementById("result").innerText = results[number];
+      } else {
+        document.getElementById("result").innerText = "رقم غير موجود";
+      }
+    }
+  </script>
+
+</body>
+</html>
